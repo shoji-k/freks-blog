@@ -4,6 +4,13 @@ date: '2021-01-05'
 updated: ""
 ---
 
+2026-12-01 追記
+
+これは Ubuntu 16.04 版の記事です  
+Ubuntu 26.04 版は [Ubuntu 26.04でメモリが足りないのでスワップ領域を作る](/create-swap-area-ubuntu26) 参照  
+
+---  
+
 スワップ領域は、今あるものを増やすのでなく、新しいスワップ領域を作って入れ替えてみました  
 試した OS は
 
@@ -28,7 +35,7 @@ Swap:          1.0G        622M        398M
 実メモリ 1GB で、スワップが 1GB みたいです
 
 ```
-$ sudo fallocate -l 2G /swapfile
+sudo fallocate -l 2G /swapfile
 ```
 
 これで swap のための領域を確保します  
@@ -45,7 +52,7 @@ no label, UUID=1e362480-9381-4c92-ad59-7ea6677498e1
 パーミッションを直します
 
 ```
-$ sudo chmod 600 /swapfile
+sudo chmod 600 /swapfile
 ```
 
 このまま swap 領域を設定しようとするとエラーになりました
@@ -109,3 +116,13 @@ NAME      TYPE SIZE USED PRIO
 
 念の為、再起動してきちんとスワップ領域できてるか確認しました  
 うまく行ってたので、完了です
+
+<br />
+
+<div style="width: 200px; border: 1px solid #ddd; padding: 10px; padding-bottom: 0;">
+  <a href="https://link.amazon/B0dSJMJ0i" target="_blank" style="text-decoration: none; color: black;">
+    <img src="https://a.media-amazon.com/images/I/91sJnOahFiL._SY466_.jpg" alt="スーパーユーザーなら知っておくべきLinuxシステムの仕組み" style="width: 100%; height: auto;">
+    <h2 style="font-size: 16px; margin: 0;">スーパーユーザーなら知っておくべきLinuxシステムの仕組み</h2>
+  </a>
+  <p style="font-size: 10px; color: #888;">このリンクは、アフィリエイトリンクです</p>
+</div>
